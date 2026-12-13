@@ -18,6 +18,7 @@ running any new simulations.
 | Find a figure and its source tables | [Data guide](DATA_GUIDE.md#figures-and-source-data) |
 | Understand model names, columns, and units | [Reading the tables](DATA_GUIDE.md#reading-the-tables) |
 | Regenerate the figures | [Reproduction instructions](REPRODUCING.md#reproduce-the-figures) |
+| Recalculate strong-segregation errors from density samples | [Profile check](#check-the-strong-segregation-benchmark) |
 | Inspect the model implementation | [Paper-specific source](SOFTWARE.md#paper-specific-source) |
 | Rerun numerical calculations | [Numerical calculations](REPRODUCING.md#numerical-calculations) |
 
@@ -29,6 +30,26 @@ run these commands from the repository root to verify the files and redraw them:
 sha256sum --check checksums.sha256
 ./reproduce_figures.sh
 ```
+
+## Check the strong-segregation benchmark
+
+The [profile supplement](results/bvk_strong_segregation_extension/strong-segregation-profile-check.zip)
+contains the aligned density profiles, native SCFT samples, and a Python
+script that calculates both errors in Figure 5 for all six models across
+105 states (χN = 36–50). It uses only the Python standard library and
+does not read the reported error summaries.
+
+From the repository root, run:
+
+```sh
+unzip results/bvk_strong_segregation_extension/strong-segregation-profile-check.zip -d profile-check
+python3 profile-check/check-profile-samples.py profile-check
+```
+
+The columns give the model identifier, mean absolute relative period error
+(%), and mean profile RMS error. For example, the AQCE row (`bvk2`) gives
+1.187% and 0.01636. The script checks the averages from stored samples.
+It does not rerun the field solvers or repeat the profile alignment.
 
 ## Repository contents
 
